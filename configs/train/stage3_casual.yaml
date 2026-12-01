@@ -1,0 +1,13 @@
+# Stage 3: casual register and your checked real comments. List the stage-2 shards as well, so the
+# model keeps what it learned (replay).
+train:
+  shards:
+    - "/content/drive/MyDrive/saddavidhi/shards/stage3/shard-*.jsonl.gz"
+    - "/content/drive/MyDrive/saddavidhi/shards/stage2/shard-*.jsonl.gz"
+  dev: /content/drive/MyDrive/saddavidhi/real_chat/dev.jsonl
+  out_dir: /content/drive/MyDrive/saddavidhi/runs/word_syllable_stage3
+  init_from: /content/drive/MyDrive/saddavidhi/runs/word_syllable_stage2/best.pt
+  max_steps: 15000
+  lr: 1.0e-4
+  warmup: 500
+  eval_every: 1000

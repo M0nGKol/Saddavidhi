@@ -1,0 +1,24 @@
+Saddavidhi includes or uses the following third-party work.
+
+src/saddavidhi/khmer/khnormal.py
+  From SIL Global's khmer-character-specification (python/scripts/khnormal), as vendored by
+  Samdei Type. Copyright (c) 2021-2024 SIL Global. MIT License.
+
+data/raw/google_km_lexicon.tsv (downloaded by `make resources`)
+  Khmer pronunciation lexicon from google/language-resources. Copyright 2018 Google Inc.
+  Creative Commons Attribution 4.0 International.
+
+data/resources/samdei_chat_lexicon.jsonl, samdei_places.jsonl, samdei_english_chat_words.jsonl
+  From samdei/samdei-type-resources by Mengsay Loem (Samdei Labs). CC0.
+
+data/external/samdei-type-bench/test.jsonl
+  Samdei Type Bench by Mengsay Loem (Samdei Labs). Creative Commons Attribution 4.0 International.
+  Used only as a test set. Cite: Mengsay Loem, "Samdei Type: Separating What Is Written from How It
+  Is Spelled for Romanized Khmer Transliteration", technical report, 2026.
+
+Training text
+  FineWeb-2 (HuggingFaceFW/fineweb-2), Khmer subset. Open Data Commons Attribution License (ODC-By) 1.0.
+
+Design references
+  The baseline model follows the shape of Samdei Type Mini (Apache-2.0). The shares of the
+  abbreviation operations and of the typing personas follow the Samdei Type technical report.

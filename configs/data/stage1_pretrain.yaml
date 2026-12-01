@@ -1,0 +1,16 @@
+# Stage 1: broad rule-generated typing over real Khmer web text. Aim for 5-10M records.
+inputs: [data/raw/fineweb2_km.txt]
+out_dir: data/shards/stage1
+lexicon: data/raw/google_km_lexicon.tsv
+resources_dir: data/resources
+bench: data/external/samdei-type-bench/test.jsonl   # anything equal to a benchmark item is dropped
+variants: 4          # typed versions per sentence, each by a different simulated typist
+max_records: 6000000
+shard_size: 200000
+dev_permille: 2      # 0.2% of sentences are held out for dev.jsonl
+workers: 2
+seed: 13
+source: rule
+gen:
+  personas: {formal: 8, careful: 32, mixed: 40, lazy: 20}
+  max_words: 16

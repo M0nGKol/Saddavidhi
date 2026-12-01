@@ -1,0 +1,24 @@
+# Stage 3: the casual register. Stretched letters, heavy shortcuts, almost no punctuation.
+inputs: [data/raw/chat_sentences.txt, data/raw/fineweb2_km.txt]
+out_dir: data/shards/stage3
+lexicon: data/raw/google_km_lexicon.tsv
+resources_dir: data/resources
+bench: data/external/samdei-type-bench/test.jsonl
+variants: 2
+max_records: 300000
+shard_size: 100000
+workers: 2
+seed: 43
+source: rule-casual
+gen:
+  personas: {mixed: 35, lazy: 65}
+  max_words: 12
+  short_share: 0.7
+  abbreviate: {formal: 0, careful: 0.05, mixed: 0.18, lazy: 0.4}
+  typo: {formal: 0, careful: 0.01, mixed: 0.03, lazy: 0.05}
+  glue: 0.08
+  stretch: 0.15
+  english: 0.25
+  brand: 0.12
+  drop_punct: 0.9
+  capitalize_first: 0.03

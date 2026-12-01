@@ -1,0 +1,16 @@
+# A few hundred steps on a laptop CPU, to check the code end to end before spending GPU time.
+train:
+  shards: ["data/shards/debug/shard-*.jsonl.gz"]
+  dev: data/shards/debug/dev.jsonl
+  out_dir: runs/debug
+  max_steps: 300
+  max_tokens: 3000
+  lr: 1.0e-3
+  warmup: 50
+  amp: false
+  workers: 0
+  log_every: 50
+  eval_every: 150
+  eval_items: 100
+  save_minutes: 5
+  vocab_min_count: 2

@@ -1,0 +1,17 @@
+# This project's architecture, about 7M parameters.
+model:
+  kind: word_syllable
+  d_model: 256
+  heads: 4
+  ffn: 1024
+  dropout: 0.1
+  char_layers: 3      # reads the letters of each word
+  word_layers: 3      # reads the words of the whole message
+  dec_layers: 2       # writes one Khmer cluster per step
+  max_chars: 28
+  max_words: 64
+  max_steps: 32
+  # ablation switches (see docs/ARCHITECTURE.md)
+  word_context: true
+  factored: true
+  keep_head: true

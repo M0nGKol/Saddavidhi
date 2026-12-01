@@ -1,0 +1,12 @@
+# A small set for `configs/train/local_cpu_debug.yaml`.
+inputs: [data/raw/fineweb2_km_sample.parquet]
+out_dir: data/shards/debug
+lexicon: data/raw/google_km_lexicon.tsv
+resources_dir: data/resources
+bench: data/external/samdei-type-bench/test.jsonl
+variants: 2
+max_records: 20000
+shard_size: 10000
+dev_permille: 20
+workers: 2
+gen: {}

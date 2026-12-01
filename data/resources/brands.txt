@@ -1,0 +1,51 @@
+# Brand, app and institution names kept exactly as typed (one per line; several words allowed).
+# Extend this list freely: every entry becomes a "keep" example in the training data.
+ABA
+ACLEDA
+Wing
+Pi Pay
+Bakong
+KHQR
+TrueMoney
+Canadia
+Sathapana
+Prince Bank
+Grab
+PassApp
+Foodpanda
+Nham24
+Smart
+Cellcard
+Metfone
+Telegram
+Facebook
+Messenger
+TikTok
+YouTube
+Instagram
+WhatsApp
+Zoom
+Google
+Gmail
+Lazada
+Shopee
+Amazon
+AEON
+AEON Mall
+Lucky
+Chip Mong
+Makro
+Brown
+Starbucks
+KFC
+RUPP
+ITC
+KIT
+NUM
+AUPP
+iPhone
+Samsung
+Oppo
+Honda
+Toyota
+Lexus

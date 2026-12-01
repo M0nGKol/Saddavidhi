@@ -1,0 +1,61 @@
+{
+ "system": "SingKhmer v0.3 (lexicon + trigram, old repo)",
+ "benchmark": "samdei-type-bench test, scored after drop_commas",
+ "all_2155": {
+  "cer": 0.1589,
+  "exact": 0.0937,
+  "n": 2155
+ },
+ "card_2094": {
+  "cer": 0.1586,
+  "exact": 0.0798,
+  "n": 2094
+ },
+ "english_kept": {
+  "words": 645,
+  "kept": 0.6961
+ },
+ "latin_left": 1253,
+ "subsets": {
+  "has_digits": {
+   "cer": 0.1621,
+   "exact": 0.0616,
+   "n": 584
+  },
+  "keeps_english": {
+   "cer": 0.1753,
+   "exact": 0.0229,
+   "n": 436
+  },
+  "len41-80": {
+   "cer": 0.1464,
+   "exact": 0.1097,
+   "n": 848
+  },
+  "len81-132": {
+   "cer": 0.1575,
+   "exact": 0.0172,
+   "n": 870
+  },
+  "len<=40": {
+   "cer": 0.1397,
+   "exact": 0.4097,
+   "n": 227
+  },
+  "len>132": {
+   "cer": 0.1848,
+   "exact": 0.0048,
+   "n": 210
+  },
+  "no_variants": {
+   "cer": 0.1513,
+   "exact": 0.2756,
+   "n": 352
+  },
+  "single_word": {
+   "cer": 0.4,
+   "exact": 0.5952,
+   "n": 42
+  }
+ }
+}

@@ -1,0 +1,21 @@
+# Stage 2: chat-like typing. More lazy typists, abbreviations, glued words and mixed-in English.
+# Add the LLM records to the same folder with `singkhmer llm-romanize --out data/shards/stage2/shard-llm.jsonl.gz`.
+inputs: [data/raw/fineweb2_km.txt, data/raw/chat_sentences.txt]
+out_dir: data/shards/stage2
+lexicon: data/raw/google_km_lexicon.tsv
+resources_dir: data/resources
+bench: data/external/samdei-type-bench/test.jsonl
+variants: 2
+max_records: 800000
+shard_size: 200000
+workers: 2
+seed: 29
+source: rule-chat
+gen:
+  personas: {careful: 15, mixed: 45, lazy: 40}
+  max_words: 16
+  abbreviate: {formal: 0, careful: 0.03, mixed: 0.12, lazy: 0.3}
+  glue: 0.06
+  english: 0.2
+  brand: 0.12
+  drop_punct: 0.8

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saddavidhi"
+version = "1.0.0.dev0"
+description = "Romanized Khmer (Sing Khmer) to Khmer script with small neural models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Chan Ekmongkol" }]
+keywords = ["khmer", "nlp", "transliteration", "romanization", "low-resource", "code-mixing"]
+dependencies = ["regex>=2023.0", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+datagen = ["khmer-nltk>=1.6", "pyarrow>=14", "datasets>=2.18"]
+train = ["torch>=2.2"]
+serve = ["torch>=2.2", "fastapi>=0.110", "uvicorn>=0.29"]
+export = ["onnx>=1.16", "onnxruntime>=1.17"]
+dev = ["pytest>=8", "ruff>=0.5", "httpx>=0.27"]
+
+[project.scripts]
+saddavidhi = "saddavidhi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["src/saddavidhi/khmer/khnormal.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::SyntaxWarning", "ignore::DeprecationWarning"]

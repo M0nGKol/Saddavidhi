@@ -1,0 +1,61 @@
+{
+ "system": "Samdei Type Base v1 (rerun)",
+ "benchmark": "samdei-type-bench test, scored after drop_commas",
+ "all_2155": {
+  "cer": 0.0403,
+  "exact": 0.4084,
+  "n": 2155
+ },
+ "card_2094": {
+  "cer": 0.0403,
+  "exact": 0.394,
+  "n": 2094
+ },
+ "english_kept": {
+  "words": 645,
+  "kept": 0.9178
+ },
+ "latin_left": 225,
+ "subsets": {
+  "has_digits": {
+   "cer": 0.0391,
+   "exact": 0.3219,
+   "n": 584
+  },
+  "keeps_english": {
+   "cer": 0.0429,
+   "exact": 0.3096,
+   "n": 436
+  },
+  "len41-80": {
+   "cer": 0.0461,
+   "exact": 0.4587,
+   "n": 848
+  },
+  "len81-132": {
+   "cer": 0.0377,
+   "exact": 0.3345,
+   "n": 870
+  },
+  "len<=40": {
+   "cer": 0.0465,
+   "exact": 0.674,
+   "n": 227
+  },
+  "len>132": {
+   "cer": 0.0372,
+   "exact": 0.2238,
+   "n": 210
+  },
+  "no_variants": {
+   "cer": 0.0386,
+   "exact": 0.5966,
+   "n": 352
+  },
+  "single_word": {
+   "cer": 0.0387,
+   "exact": 0.9286,
+   "n": 42
+  }
+ }
+}
