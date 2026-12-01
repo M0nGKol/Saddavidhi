@@ -1,3 +1,4 @@
+import json
 import random
 from pathlib import Path
 
@@ -68,6 +69,55 @@ def test_noise_functions():
     assert noise.stretch("ot", rng).startswith("ott")
     assert len(noise.abbreviate("bong", rng)) <= 4
     assert noise.typo("ab", rng) == "ab"
+
+
+def test_generate_fails_fast_on_missing_files(tmp_path):
+    from saddavidhi.datagen.build import build
+    with pytest.raises(FileNotFoundError, match="no_lexicon.tsv") as err:   # before any worker pool starts
+        build([str(tmp_path / "no_text.txt")], str(tmp_path / "out"), str(tmp_path / "no_lexicon.tsv"),
+              str(tmp_path), GenConfig(), workers=2)
+    assert "no_text.txt" in str(err.value) and "brands.txt" in str(err.value)
+    assert not (tmp_path / "out").exists()
+
+
+def test_generate_works_from_any_directory(tmp_path, monkeypatch):
+    from saddavidhi.cli import main
+    config = Path("configs/data/debug.yaml").resolve()
+    monkeypatch.chdir(tmp_path)
+    main(["generate", "--config", str(config), "--out-dir", "out", "--max-records", "20", "--workers", "1"])
+    assert list((tmp_path / "out").glob("shard-*.jsonl.gz"))
+
+
+def test_generate_resumes_after_a_crash(tmp_path, monkeypatch):
+    import gzip
+
+    from saddavidhi.datagen import build as b
+
+    def run(out):
+        return b.build(["data/raw/fineweb2_km_sample.parquet"], str(out), str(LEXICON), "data/resources",
+                       GenConfig(), variants=1, max_records=1500, shard_size=100, workers=1)
+
+    def files(out):
+        return {p.name: gzip.open(p, "rt").read() for p in sorted(out.glob("shard-*"))} | {
+            "dev": (out / "dev.jsonl").read_text()}
+
+    reference = run(tmp_path / "a")
+    work, calls = b._work, []
+
+    def crash_on_third_chunk(sentences):
+        calls.append(1)
+        if len(calls) == 3:
+            raise KeyboardInterrupt   # like a Colab disconnect
+        return work(sentences)
+
+    monkeypatch.setattr(b, "_work", crash_on_third_chunk)
+    with pytest.raises(KeyboardInterrupt):
+        run(tmp_path / "b")
+    assert json.loads((tmp_path / "b" / "progress.json").read_text())["shards"] == 2
+    monkeypatch.setattr(b, "_work", work)
+    assert run(tmp_path / "b") == reference
+    assert files(tmp_path / "b") == files(tmp_path / "a")
+    assert not (tmp_path / "b" / "progress.json").exists()
 
 
 def test_llm_answers_are_validated(res):

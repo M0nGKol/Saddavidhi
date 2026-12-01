@@ -35,6 +35,10 @@ def load_pronunciations(path: str | Path) -> dict[str, list[Pronunciation]]:
     return dict(out)
 
 
+# Committed to git under data/resources; `chat_lexicon.jsonl` (your own additions) stays optional.
+REQUIRED = ("samdei_chat_lexicon.jsonl", "samdei_places.jsonl", "samdei_english_chat_words.jsonl", "brands.txt")
+
+
 @dataclass
 class Resources:
     pronunciations: dict[str, list[Pronunciation]]

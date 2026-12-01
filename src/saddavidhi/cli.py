@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 
 def _print(obj) -> None:
@@ -28,6 +29,14 @@ def cmd_generate(a) -> None:
     from .datagen.generate import GenConfig
     spec = yaml.safe_load(open(a.config, encoding="utf-8"))
     gen = GenConfig(**spec.pop("gen", {}))
+    # Config paths are relative to the repository that holds the config, so any working directory works.
+    # Paths given on the command line stay relative to the working directory, as usual.
+    cfg_path = Path(a.config).resolve()
+    root = next((d for d in cfg_path.parents if (d / "pyproject.toml").exists()), cfg_path.parent)
+    spec["inputs"] = [str(root / p) for p in spec.get("inputs", [])]
+    for key in ("out_dir", "lexicon", "resources_dir", "bench"):
+        if spec.get(key):
+            spec[key] = str(root / spec[key])   # an absolute path stays as it is
     for key in ("inputs", "out_dir", "max_records", "workers"):
         if getattr(a, key, None) is not None:
             spec[key] = getattr(a, key)
