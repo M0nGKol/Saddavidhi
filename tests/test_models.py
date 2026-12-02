@@ -5,6 +5,7 @@ from saddavidhi.convert import Converter
 from saddavidhi.neural.checkpoint import build_model, count_parameters, load_checkpoint, save_checkpoint
 from saddavidhi.neural.data import collate_chars, collate_words, featurize_chars, featurize_words, split_words
 from saddavidhi.neural.vocab import SyllableVocab
+from saddavidhi.neural.word_syllable import CHAR_EDGES, STEP_EDGES, length_groups
 from saddavidhi.tokens import CONVERT, KEEP, PASS
 
 RECORD = [["knhom", "ខ្ញុំ", CONVERT], ["jg", "ចង់", CONVERT], ["tov", "ទៅ", CONVERT], ["ABA", "", KEEP],
@@ -47,6 +48,24 @@ def test_word_syllable_overfits_one_batch_and_decodes_it(tmp_path):
         result = Converter(model2, cfg2, vocab2, beam=beam).convert("knhom jg tov ABA 5,000$ or kun?")
         assert result.text == "ខ្ញុំចង់ទៅ ABA 5,000$ អរគុណ?"
     assert [w.action for w in result.words] == ["convert"] * 3 + ["keep", "pass", "convert", "convert", "pass"]
+
+
+def test_grouped_training_loss_equals_one_padded_grid():
+    torch.manual_seed(0)
+    cfg = ModelConfig(kind="word_syllable", **TINY)
+    model = build_model(cfg, VOCAB)
+    extra = [["sabbaythe", "សប្បាយទេ", CONVERT], ["chhnam", "ឆ្នាំ", CONVERT], ["Facebook", "", KEEP]]
+    batch = collate_words([featurize_words(RECORD, cfg, VOCAB), featurize_words(extra, cfg, VOCAB)])
+    assert len(length_groups((batch["chars"] != 0).sum(1), CHAR_EDGES)) > 1
+    assert len(length_groups((batch["steps"][..., 0] != 0).sum(1) - 1, STEP_EDGES)) > 1
+    results = []
+    for grouped in (True, False):
+        model.zero_grad()
+        loss, _ = model.loss(batch, grouped=grouped)
+        loss.backward()
+        results.append((loss.detach(), torch.cat([p.grad.flatten() for p in model.parameters() if p.grad is not None])))
+    assert torch.allclose(results[0][0], results[1][0], atol=1e-5)
+    assert torch.allclose(results[0][1], results[1][1], atol=1e-5)
 
 
 def test_ablation_without_keep_head_emits_keep_symbol():
